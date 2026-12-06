@@ -97,3 +97,6 @@ Uploaded videos, datasets, generated results, experimental archives, model weigh
 ### Project status
 
 RallyAI is an ongoing prototype. Computer-vision tracking and court-coordinate measurements have practical accuracy limitations and should be interpreted accordingly.
+
+## Previous Tracking Development
+This repository also preserves the earlier V5 and V6 badminton player-tracking pipelines, including tracking utilities, movement analysis and diagnostic scripts.
