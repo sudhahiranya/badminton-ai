@@ -1,6 +1,5 @@
 ---
 emoji: 🏸
-emoji: 🏸
 colorFrom: blue
 colorTo: green
 sdk: static
