@@ -1,12 +1,84 @@
-.venv/
+﻿# Python
 __pycache__/
-*.pyc
-runs/
-*.pt
-*.onnx
+*.py[cod]
+.venv/
+.venv*/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Node and frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.next/
+
+# Python experiments and model weights
+runs/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Datasets
+datasets/
+dataset/
+data/raw/
+data/processed/
 badminton-singles-players-4/
 badminton-singles-players-5/
+badminton-footwork-*/
 frames/
+
+# Uploads and generated outputs
+backend/uploads/
 results/
 video/
+videos/
+annotated_video_comparison/
+footwork_candidate_review/
+footwork_candidate_review_whatsapp/
+
+# Backups and temporary files
+_backups/
+_cleanup_review/
+.cache/
+*.log
+*.tmp
+
+# Audit archives
+*.zip
+
+# Generated review artifacts
+footwork_bbox_test_frame_map.csv
+footwork_bbox_test_joined.csv
+footwork_candidate_frames.csv
+footwork_dataset_preview.jpg
+near_duplicate_visual_audit.jpg
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Generated video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Backend experiments
+backend/experiments/
