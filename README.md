@@ -1,89 +1,101 @@
-# 🏸 Badminton AI — Footwork Detection & Movement Analysis
+---
+emoji: 🏸
+colorFrom: blue
+colorTo: green
+sdk: static
+app_build_command: cd frontend && npm ci && npm run build
+app_file: frontend/dist/index.html
+pinned: false
+---
 
-An AI-powered computer vision project for analyzing badminton player movement and identifying footwork patterns on a singles badminton court using **YOLOv8** and video-based movement analysis.
+# RallyAI
+## AI-Powered Badminton Singles Performance Analysis
 
-## 🚀 Project Overview
+RallyAI is a computer-vision application for analyzing badminton singles gameplay videos.
 
-Badminton requires fast and accurate movement across different areas of the court. This project aims to use computer vision and deep learning to automatically detect a badminton player from video footage, analyze their movement, and classify their position into one of **six court zones/corners**.
+### Features
+- Player detection using Roboflow
+- Player tracking and court-coordinate extraction
+- Near-side and far-side movement analysis
+- Speed and acceleration estimation
+- Court-position and footwork-zone summaries
+- Time-aware movement sequence generation
+- Annotated video and performance dashboard
 
-The system processes badminton video footage and converts player movement into meaningful court-position information.
+### Technology
+- React, Vite, Recharts
+- Python, FastAPI, Uvicorn
+- Roboflow Inference
+- OpenCV, NumPy, Pandas
+- FFmpeg
 
-## 🎯 Objective
+### Example processing results
 
-The main objectives of this project are:
+Results from one completed approximately 60-second test video:
 
-* Detect the badminton player from video frames.
-* Track the player's movement across the court.
-* Analyze movement patterns during gameplay.
-* Divide the singles court into six movement zones.
-* Classify the player's position based on their detected location.
-* Generate movement-related output that can be used for further performance analysis.
+| Measurement | Result |
+|---|---:|
+| Source frame rate | 30 FPS |
+| Inference sampling rate | 15 FPS |
+| Sampled frames | 901 |
+| Coordinate records | 1,428 |
+| Movement records | 1,454 |
+| Generated sequences | 69 |
+| Frames per sequence | 60 |
+| Features per frame | 11 |
 
-## 🧠 System Architecture
+These are results from a specific test run, not guaranteed benchmarks. Speed estimates may be affected by coordinate noise.
 
-```text
-Badminton Video
-       ↓
-Frame Extraction
-       ↓
-Annotated Dataset
-       ↓
-YOLOv8 Training
-       ↓
-Trained YOLOv8 Model
-       ↓
-New Video
-       ↓
-Player Detection
-       ↓
-Movement Analysis
-       ↓
-6-Corner Classification
-       ↓
-Output
-```
+### Footwork model status
 
-## 🔍 How It Works
+The current live footwork summaries use spatial court-position classification. The separately trained seven-class YOLOv8n footwork model remains experimental and is not the active live classifier.
 
-### 1. Video Input
+### Installation
 
-A badminton match or training video is used as the input.
+Python 3.12 and Node.js with npm are required.
 
-### 2. Frame Extraction
+1. Clone the repository.
+2. Create and activate a Python virtual environment.
+3. Install Python requirements using `pip install -r requirements.txt`.
+4. Create a local `.env` file from `.env.example`.
+5. Add your Roboflow API key to the local environment.
+6. Start the backend using:
 
-Frames are extracted from the video at selected intervals to create images suitable for dataset preparation and model training.
+   `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`
 
-### 3. Dataset Annotation
+7. Start the frontend from its directory using:
 
-The extracted frames are annotated to identify the badminton player.
+   `npm ci`
 
-The annotated dataset is then organized into training and validation data for YOLOv8.
+   `npm run dev`
 
-### 4. YOLOv8 Training
+### Hugging Face deployment
 
-The annotated dataset is used to train a YOLOv8 object-detection model.
+This repository is configured for a Hugging Face Static Space.
 
-The trained model learns to detect the badminton player in different positions and movements.
+The frontend is built using:
 
-### 5. Player Detection
+`cd frontend && npm ci && npm run build`
 
-The trained YOLOv8 model is applied to a new badminton video.
+The generated entry point is:
 
-For each frame, the model detects the player and obtains their bounding-box coordinates.
+`frontend/dist/index.html`
 
-### 6. Movement Analysis
+The Static Space hosts the frontend only. The FastAPI backend requires a separately accessible service.
 
-The detected player coordinates are analyzed across consecutive frames to determine how the player moves around the court.
+Configure the frontend API URL through the Hugging Face Space variable `RALLYAI_API_URL`.
 
-Movement information can be used to identify changes in court position and movement patterns.
+Configure backend CORS using `RALLYAI_FRONTEND_ORIGINS`.
 
-### 7. Six-Corner Classification
+Keep the Roboflow API key in the backend environment. Never commit actual credentials.
 
-The badminton singles court is divided into six movement zones:
+### Repository exclusions
 
-```text
-        BACK LEFT        BACK RIGHT
+Uploaded videos, datasets, generated results, experimental archives, model weights and local environment files are excluded from the source repository.
 
-             ┌───────────────┐
-             │
-```
+### Project status
+
+RallyAI is an ongoing prototype. Computer-vision tracking and court-coordinate measurements have practical accuracy limitations and should be interpreted accordingly.
+
+## Previous Tracking Development
+This repository also preserves the earlier V5 and V6 badminton player-tracking pipelines, including tracking utilities, movement analysis and diagnostic scripts.
