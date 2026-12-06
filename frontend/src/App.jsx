@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 
 import {
   Activity,
@@ -29,7 +29,6 @@ import {
 } from "recharts";
 
 import "./App.css";
-import PaperAlignment from "./PaperAlignment";
 
 const HF_VARIABLES = window.huggingface?.variables ?? {};
 
@@ -42,17 +41,17 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const number = (value, digits = 0) =>
   value == null || !Number.isFinite(Number(value))
-    ? "—"
+    ? "â€”"
     : Number(value).toLocaleString("en-IN", {
         maximumFractionDigits: digits,
         minimumFractionDigits: digits,
       });
 
 const speed = (value) =>
-  value == null ? "—" : `${number(value, 2)} m/s`;
+  value == null ? "â€”" : `${number(value, 2)} m/s`;
 
 const bytes = (value) => {
-  if (!value) return "—";
+  if (!value) return "â€”";
   return `${(value / (1024 * 1024)).toFixed(1)} MB`;
 };
 
@@ -381,9 +380,9 @@ export default function App() {
                 <input id="video-upload" type="file" accept="video/mp4,video/quicktime,video/x-msvideo,video/x-matroska,video/webm" onChange={selectFile} disabled={busy} />
                 <div className="upload-icon"><UploadCloud size={29} /></div>
                 <h3>{file ? file.name : "Drop your match video here"}</h3>
-                <p>{file ? `${bytes(file.size)} · Ready for analysis` : "Choose a video from your device to get started"}</p>
+                <p>{file ? `${bytes(file.size)} Â· Ready for analysis` : "Choose a video from your device to get started"}</p>
                 <span className="browse-button">{file ? "Change video" : "Browse video"}</span>
-                <small>MP4, MOV, AVI, MKV or WEBM · Maximum 500 MB</small>
+                <small>MP4, MOV, AVI, MKV or WEBM Â· Maximum 500 MB</small>
               </label>
 
               <div className="upload-side">
@@ -625,17 +624,16 @@ export default function App() {
                 <div className="sequence-summary">
                   <span>TOTAL SEQUENCES</span><strong>{number(results?.sequences?.total)}</strong><p>60 frames per sequence</p>
                   <div className="sequence-divider" />
-                  <span>WINDOW DURATION</span><strong>{results ? "2.00 sec" : "—"}</strong><p>15-frame stride</p>
+                  <span>WINDOW DURATION</span><strong>{results ? "2.00 sec" : "â€”"}</strong><p>15-frame stride</p>
                 </div>
               </div>
             </article>
           </section>
 
-          <PaperAlignment />
 
           <footer className="footer">
-            <span>RALLYAI · BADMINTON PERFORMANCE ANALYTICS</span>
-            <span>YOLOv8n MODEL DEVELOPMENT · FASTAPI · REACT</span>
+            <span>RALLYAI Â· BADMINTON PERFORMANCE ANALYTICS</span>
+            <span>YOLOv8n MODEL DEVELOPMENT Â· FASTAPI Â· REACT</span>
           </footer>
         </div>
       </main>
